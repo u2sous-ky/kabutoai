@@ -60,7 +60,7 @@ export async function fetchStockData(code: string): Promise<StockData> {
     change: quote.regularMarketChange ?? 0,
     changePct: quote.regularMarketChangePercent ?? 0,
     marketCap: quote.marketCap ?? null,
-    pe: sd?.trailingPE ?? ks?.trailingPE ?? null,
+    pe: (sd?.trailingPE ?? ks?.trailingPE ?? null) as number | null,
     pbr: ks?.priceToBook ?? null,
     roe: fd?.returnOnEquity ? fd.returnOnEquity * 100 : null,
     eps: ks?.trailingEps ?? null,

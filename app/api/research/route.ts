@@ -50,11 +50,11 @@ export async function GET(req: NextRequest) {
       const step = (s: Step) => send(`step:${JSON.stringify(s)}`);
 
       const steps: Step[] = [
-        { id: 1, label: "📊 財務データ取得", status: "waiting" },
-        { id: 2, label: "📰 最新ニュース検索", status: "waiting" },
-        { id: 3, label: "🏢 競合他社調査", status: "waiting" },
-        { id: 4, label: "📈 アナリスト評価", status: "waiting" },
-        { id: 5, label: "🤖 AI総合レポート生成", status: "waiting" },
+        { id: 1, label: "財務データ取得", status: "waiting" },
+        { id: 2, label: "最新ニュース検索", status: "waiting" },
+        { id: 3, label: "競合他社調査", status: "waiting" },
+        { id: 4, label: "アナリスト評価", status: "waiting" },
+        { id: 5, label: "AI総合レポート生成", status: "waiting" },
       ];
 
       // Initial state

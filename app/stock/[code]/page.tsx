@@ -60,23 +60,41 @@ function ScoreRing({ score }: { score: BuffettScore }) {
   );
 }
 
+const STEP_ICONS: Record<number, string> = {
+  1: "bar_chart",
+  2: "newspaper",
+  3: "corporate_fare",
+  4: "trending_up",
+  5: "smart_toy",
+};
+
 function StepIndicator({ steps }: { steps: ResearchStep[] }) {
   return (
     <div className="rounded-2xl p-4 mb-4" style={{ background: "var(--surface)", border: "1px solid var(--border)" }}>
-      <div className="text-xs font-bold mb-3" style={{ color: "var(--text-muted)" }}>
+      <div className="text-xs font-bold mb-3 flex items-center gap-1.5" style={{ color: "var(--text-muted)" }}>
+        <span className="micon" style={{ fontSize: "0.9rem" }}>manage_search</span>
         自律リサーチ実行中
       </div>
       <div className="space-y-2">
         {steps.map((s) => (
           <div key={s.id} className="flex items-center gap-3">
             <div className="w-5 h-5 flex items-center justify-center flex-shrink-0">
-              {s.status === "waiting" && <span style={{ color: "var(--border)" }}>○</span>}
+              {s.status === "waiting" && (
+                <span className="micon" style={{ color: "var(--border)", fontSize: "1.1rem" }}>radio_button_unchecked</span>
+              )}
               {s.status === "running" && (
                 <span className="inline-block w-4 h-4 rounded-full border-2 border-t-transparent animate-spin" style={{ borderColor: "var(--accent)", borderTopColor: "transparent" }} />
               )}
-              {s.status === "done" && <span style={{ color: "var(--accent)" }}>✓</span>}
-              {s.status === "error" && <span style={{ color: "var(--red)" }}>✗</span>}
+              {s.status === "done" && (
+                <span className="micon" style={{ color: "var(--accent)", fontSize: "1.1rem" }}>check_circle</span>
+              )}
+              {s.status === "error" && (
+                <span className="micon" style={{ color: "var(--red)", fontSize: "1.1rem" }}>cancel</span>
+              )}
             </div>
+            <span className="micon" style={{ fontSize: "1rem", color: s.status === "waiting" ? "var(--border)" : s.status === "done" ? "var(--accent)" : "var(--text-muted)" }}>
+              {STEP_ICONS[s.id] ?? "circle"}
+            </span>
             <div className="flex-1 min-w-0">
               <span className="text-sm" style={{ color: s.status === "waiting" ? "var(--text-muted)" : s.status === "done" ? "var(--text)" : "var(--accent)" }}>
                 {s.label}
@@ -121,11 +139,11 @@ function renderReport(text: string) {
 }
 
 const INIT_STEPS: ResearchStep[] = [
-  { id: 1, label: "📊 財務データ取得", status: "waiting" },
-  { id: 2, label: "📰 最新ニュース検索", status: "waiting" },
-  { id: 3, label: "🏢 競合他社調査", status: "waiting" },
-  { id: 4, label: "📈 アナリスト評価", status: "waiting" },
-  { id: 5, label: "🤖 AI総合レポート生成", status: "waiting" },
+  { id: 1, label: "財務データ取得", status: "waiting" },
+  { id: 2, label: "最新ニュース検索", status: "waiting" },
+  { id: 3, label: "競合他社調査", status: "waiting" },
+  { id: 4, label: "アナリスト評価", status: "waiting" },
+  { id: 5, label: "AI総合レポート生成", status: "waiting" },
 ];
 
 export default function StockPage({ params }: { params: Promise<{ code: string }> }) {
@@ -210,8 +228,9 @@ export default function StockPage({ params }: { params: Promise<{ code: string }
     <main className="min-h-screen max-w-3xl mx-auto px-4 py-8">
       {/* Nav */}
       <div className="flex items-center gap-3 mb-6">
-        <Link href="/" className="text-sm hover:underline" style={{ color: "var(--text-muted)" }}>
-          ← ホーム
+        <Link href="/" className="text-sm hover:underline flex items-center gap-1" style={{ color: "var(--text-muted)" }}>
+          <span className="micon" style={{ fontSize: "1rem" }}>arrow_back</span>
+          ホーム
         </Link>
         <span style={{ color: "var(--border)" }}>/</span>
         <span className="text-sm font-mono" style={{ color: "var(--accent)" }}>{code}</span>
@@ -228,9 +247,12 @@ export default function StockPage({ params }: { params: Promise<{ code: string }
           <div className="flex items-start justify-between gap-4">
             <div>
               <div className="flex items-center gap-2 mb-1">
-                <span className="text-xs px-2 py-0.5 rounded font-mono" style={{ background: "var(--surface2)", color: "var(--text-muted)" }}>
-                  {meta.market === "JP" ? "🇯🇵 東証" : "🇺🇸 US"}
+                <span className={`market-badge ${meta.market === "JP" ? "market-badge-jp" : "market-badge-us"}`}>
+                  {meta.market}
                 </span>
+                {meta.market === "JP" && (
+                  <span className="text-xs" style={{ color: "var(--text-muted)" }}>東証</span>
+                )}
                 <span className="text-xs font-mono" style={{ color: "var(--text-muted)" }}>{meta.ticker}</span>
               </div>
               <h1 className="text-xl font-black">{meta.name}</h1>
@@ -285,7 +307,10 @@ export default function StockPage({ params }: { params: Promise<{ code: string }
       {(report || status === "loading") && (
         <div className="rounded-2xl p-5" style={{ background: "var(--surface)", border: "1px solid var(--border)" }}>
           <div className="flex items-center gap-2 mb-4">
-            <span className="text-sm font-bold" style={{ color: "var(--accent)" }}>⚔️ 深層リサーチレポート</span>
+            <span className="text-sm font-bold flex items-center gap-1.5" style={{ color: "var(--accent)" }}>
+              <span className="micon" style={{ fontSize: "1.1rem" }}>military_tech</span>
+              深層リサーチレポート
+            </span>
             {status === "streaming" && (
               <span className="text-xs animate-pulse" style={{ color: "var(--text-muted)" }}>生成中...</span>
             )}
@@ -311,8 +336,9 @@ export default function StockPage({ params }: { params: Promise<{ code: string }
         </div>
       )}
 
-      <p className="mt-6 text-xs text-center" style={{ color: "var(--text-muted)" }}>
-        ⚠️ 本レポートは情報提供・教育目的のみです。投資判断はご自身の責任で行ってください。
+      <p className="mt-6 text-xs text-center flex items-center justify-center gap-1" style={{ color: "var(--text-muted)" }}>
+        <span className="micon" style={{ fontSize: "0.9rem" }}>info</span>
+        本レポートは情報提供・教育目的のみです。投資判断はご自身の責任で行ってください。
       </p>
     </main>
   );

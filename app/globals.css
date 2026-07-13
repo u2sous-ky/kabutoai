@@ -19,6 +19,41 @@ body {
   font-family: var(--font-geist-sans), "Noto Sans JP", sans-serif;
 }
 
+.micon {
+  font-family: "Material Symbols Outlined";
+  font-style: normal;
+  font-size: 1.1em;
+  line-height: 1;
+  vertical-align: -0.15em;
+  user-select: none;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.market-badge {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 0.1em 0.45em;
+  border-radius: 3px;
+  line-height: 1.6;
+}
+
+.market-badge-jp {
+  background: rgba(0, 150, 80, 0.15);
+  color: #00c060;
+  border: 1px solid rgba(0, 150, 80, 0.3);
+}
+
+.market-badge-us {
+  background: rgba(50, 100, 220, 0.15);
+  color: #6090ff;
+  border: 1px solid rgba(50, 100, 220, 0.3);
+}
+
 .prose-kabuto h2 {
   font-size: 1rem;
   font-weight: 700;
